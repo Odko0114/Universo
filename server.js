@@ -1108,6 +1108,14 @@ api.post("/track", trackLimiter, (req, res) => {
     if (req.hadAnon && !adminAuth.loadAdmin(req)) recordHuman(req, "human");
     return res.status(204).end();
   }
+  // Seconds a person actively used the site (tab visible + an action in the
+  // last 30 s), sent by human.js when they leave. Just a number.
+  if (type === "engaged") {
+    const s = Math.trunc(Number(req.body && req.body.s));
+    if (req.hadAnon && !adminAuth.loadAdmin(req) && s >= 1)
+      recordHuman(req, "engaged", { s: Math.min(1800, s) });
+    return res.status(204).end();
+  }
   if (!TRACK_TYPES.has(type))
     return res.status(400).json({ error: "Unknown event type." });
 

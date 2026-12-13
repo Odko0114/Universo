@@ -2937,7 +2937,31 @@
               const V = a.visitors;
               const split = (x) =>
                 nfmt(x.new) + " new · " + nfmt(x.returning) + " returning";
+              const dur = (s) =>
+                s >= 60
+                  ? Math.floor(s / 60) + "m " + (s % 60) + "s"
+                  : s + "s";
+              const T = a.time;
+              const timeTile =
+                "<div><b>" +
+                (T && T.people ? dur(T.avgSec) : "—") +
+                "</b><span>time used per person</span><small>" +
+                (T
+                  ? T.people
+                    ? "middle person " +
+                      dur(T.medianSec) +
+                      " · " +
+                      nfmt(T.people) +
+                      " measured"
+                    : "nobody measured in this period"
+                  : "not measured yet for this period") +
+                "</small>" +
+                (T && T.people && P.time && P.time.people
+                  ? "<small class=\"cmp\">before: " + dur(P.time.avgSec) + "</small>"
+                  : "") +
+                "</div>";
               $("#aud-tiles").innerHTML =
+                timeTile +
                 tile(
                   a.accounts.total,
                   "students active " + lab,

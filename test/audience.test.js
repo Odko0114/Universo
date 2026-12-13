@@ -279,3 +279,31 @@ test("before counting began there is no visitor number, only a mixed total", () 
   const none = computeAudience({ students: [], events: [], now: NOW });
   assert.equal(none.visitors, null);
 });
+
+test("time spent: summed per person, an account's browsers are one person", () => {
+  const studs = [
+    { student_id: "s1", anon_ids: ["p1", "p2"], signup_date: ago(9) },
+  ];
+  const ev = [
+    { ts: ago(3), anon: "x", type: "engaged", s: 10 }, // before the window
+    { ts: ago(0, 1), anon: "p1", type: "engaged", s: 60 },
+    { ts: ago(0, 2), anon: "p2", type: "engaged", s: 30 }, // same student
+    { ts: ago(0, 1), anon: "v", type: "engaged", s: 20 },
+    { ts: ago(0, 1), anon: "v", type: "human" },
+  ];
+  const a = computeAudience({
+    students: studs,
+    events: ev,
+    now: NOW,
+    range: "today",
+  });
+  assert.deepEqual(a.time, {
+    people: 2,
+    totalSec: 110,
+    avgSec: 55,
+    medianSec: 20,
+  });
+  assert.equal(a.timeSince, "");
+  const none = computeAudience({ students, events, now: NOW, range: "today" });
+  assert.equal(none.time, null, "no number before it was measured");
+});
