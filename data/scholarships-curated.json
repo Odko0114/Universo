@@ -1102,34 +1102,34 @@
     "tagline": "University-administered tuition waivers (and sometimes living grants) for non-EU/EEA students in Denmark.",
     "verification": {
       "sources": ["https://studyindenmark.dk/study-options/scholarships"],
-      "date": "2026-09-01",
+      "date": "2026-12-13",
       "status": "verified"
     },
     "degree_levels": ["Bachelor's", "Master's"],
     "fields": "Full-degree programmes at Danish universities.",
     "funding": {
       "tuition": { "level": "partial", "text": "A full or partial tuition-fee waiver (varies by university)." },
-      "stipend": { "level": "partial", "text": "May include a grant towards living costs (e.g. at the University of Southern Denmark, about US$950/month) — varies by university." }
+      "stipend": { "level": "partial", "text": "May include a grant towards living costs — whether and how much is decided by each university." }
     },
     "duration": "Varies by university and programme.",
     "eligibility": {
-      "countries_note": "For non-EU/EEA and Swiss students who are required to pay tuition. EU/EEA students study for free and do not need it.",
+      "countries_note": "Only for citizens of countries outside the EU, the EEA and Switzerland (Swiss citizens are not eligible), enrolled in a full degree and holding a time-limited Danish residence permit for study. EU/EEA students study for free and do not need it.",
       "academic": "Awarded to the best-qualified admitted applicants.",
       "age": "No general age limit.",
       "language": "As required by the programme.",
-      "notes": "Administered by each university — at many, you are automatically considered when you apply for admission (no separate application)."
+      "notes": "Administered by each university, which selects the recipients — check the admission details of your university for how to be considered. Not available at artistic higher education institutions."
     },
     "requirements": [
       "An admission application to a Danish university",
       "Meet the university's requirements",
-      "Usually no separate scholarship application — check the university"
+      "Follow your university's scholarship instructions in its admission details"
     ],
     "application": {
-      "route": "Apply for admission to a Danish university — the university selects scholarship recipients (often automatically among eligible applicants).",
+      "route": "Apply for admission to a Danish university — each university selects its scholarship recipients; its admission details say how.",
       "steps": [
         "Choose a full-degree programme at a Danish university.",
         "Apply for admission before the university's deadline.",
-        "Eligible admitted applicants are considered for the scholarship.",
+        "Follow the university's instructions for the government scholarship.",
         "The university selects the recipients."
       ],
       "portal": "https://studyindenmark.dk/study-options/scholarships",
@@ -1138,10 +1138,10 @@
       "cycle": "annual"
     },
     "important": [
-      "Only non-EU/EEA (and Swiss) fee-paying students are eligible.",
+      "Only citizens of non-EU/EEA countries other than Switzerland are eligible.",
       "Administered per university — amounts, and whether a living grant is included, vary.",
       "Limited numbers each year; awarded to the best-qualified.",
-      "Often no separate application — check your university's admission details."
+      "Not available at artistic higher education institutions."
     ],
     "competition": "Competitive; a limited number per university. No central acceptance rate is published.",
     "country_pathway": "Denmark",
@@ -1285,55 +1285,54 @@
     "country": "Spain",
     "type": "government",
     "scope": "curated",
-    "tagline": "Spain's development-cooperation scholarships — mainly Master's study in Spanish — for students from partner countries.",
+    "tagline": "Spain's development-cooperation master's scholarships — only for permanent public employees from the partner countries named in each call.",
     "verification": {
       "sources": [
-        "https://www.aecid.es",
-        "https://www.european-funding-guide.eu/scholarship/3816-maec-aecid-grants-development-cooperation"
+        "https://www.aecid.es/en/scholarships-lectureships",
+        "https://www.aecid.es/en/w/cv_2025_2026_programa-master-1",
+        "https://www.aecid.es/en/w/cv_2026_2027_programa-escuela-diplomatica"
       ],
-      "date": "2026-09-01",
+      "date": "2026-12-13",
       "status": "verified"
     },
-    "degree_levels": ["Master's", "Some doctoral / training lines"],
-    "fields": "Master's programmes at Spanish institutions (the main MASTER programme targets public-sector applicants from Latin America and the Philippines); other AECID lines exist.",
+    "degree_levels": ["Master's"],
+    "fields": "On-campus official master's degrees in Spain (MASTER programme: up to 60 ECTS); the ESCUELA DIPLOMATICA line funds the Diplomatic School's master's in Diplomacy and International Relations.",
     "funding": {
-      "tuition": { "level": "partial", "text": "Tuition support of up to about €4,000." },
-      "stipend": { "level": "partial", "text": "Monthly allowance of about €1,200." },
-      "travel": { "level": "partial", "text": "Up to about €340 towards travel." },
-      "insurance": { "level": "partial", "text": "About €37 per month towards insurance." }
+      "stipend": { "level": "partial", "text": "A monthly allowance — the amount is set in each call's full text." },
+      "insurance": { "level": "full", "text": "Health insurance in Spain (the Escuela Diplomática line also includes accident insurance)." }
     },
     "duration": "The master's programme (varies by call).",
     "eligibility": {
-      "countries_note": "RESTRICTED to partner countries (Latin America, Africa, Asia, the Caribbean). The main MASTER programme targets public employees from Latin American countries and the Philippines. NOT open to all nationalities — check the specific AECID call.",
-      "academic": "Accepted to a Spanish institution and meeting the call's requirements.",
-      "age": "Usually up to 35 (master's) or 40 (doctoral).",
+      "countries_note": "ONLY permanent (not temporary) public officials or employees. MASTER programme: from Latin American countries and the Philippines named in the call. ESCUELA DIPLOMATICA: from the countries of Latin America, Africa, Asia and Ukraine listed in the call. Not open to ordinary students.",
+      "academic": "A bachelor's degree (licenciado/grado) and the call's requirements.",
+      "age": "Set in each call's full text.",
       "language": "Usually Spanish — most programmes are taught in Spanish.",
       "notes": "You must not be a Spanish citizen. Apply via the AECID electronic office."
     },
     "requirements": [
-      "Acceptance at a Spanish institution",
-      "Meet the specific call's requirements",
+      "A permanent public-sector post in an eligible country",
+      "Meet the specific call's requirements (Escuela Diplomática: a pre-admission application to its master's)",
       "Spanish language ability (usually)",
       "Application via the AECID electronic office"
     ],
     "application": {
       "route": "Apply online via the AECID electronic office for the specific call.",
       "steps": [
-        "Check the specific AECID call and whether your country/profile is eligible.",
-        "Secure acceptance at a Spanish institution.",
+        "Check the specific AECID call and whether your country and public-sector post are eligible.",
+        "For the Escuela Diplomática line, apply for pre-admission to its master's first.",
         "Apply online via the AECID electronic office before the deadline.",
         "Selection by AECID."
       ],
-      "portal": "https://www.aecid.es",
+      "portal": "https://www.aecid.es/en/scholarships-lectureships",
       "deadline": "",
-      "deadline_note": "Calls are annual, typically with a deadline around March. Check aecid.es for the current call.",
+      "deadline_note": "No 2026/27 MASTER call is listed on aecid.es (checked 13 Dec 2026); the 2025/26 call ran 20 Feb–6 Mar 2025. The 2026/27 Escuela Diplomática call ran 21 May–3 Jun 2026 and is closed.",
       "cycle": "annual"
     },
     "important": [
-      "Restricted to partner countries — check the specific AECID call for your eligibility.",
+      "Only for permanent public employees from the countries named in each call — not for ordinary students.",
       "Most programmes are taught in Spanish.",
-      "Often aimed at public-sector / development profiles (especially the MASTER programme).",
-      "Age limits apply (usually ≤35 master's / ≤40 doctoral)."
+      "Amounts and age limits are in each call's full text (published in Spain's official gazette).",
+      "Next MASTER call not announced yet — watch aecid.es."
     ],
     "competition": "Competitive. No official acceptance rate is published.",
     "country_pathway": "Spain",
