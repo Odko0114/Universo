@@ -2298,6 +2298,7 @@ api.post(
   adminLoginLimiter,
   asyncRoute(async (req, res) => {
     const { email, password } = req.body || {};
+    store.reload("admins"); // pick up a password reset made with create-admin
     const admin = adminAuth.findAdminByEmail(email);
     const hash = admin
       ? admin.password_hash
