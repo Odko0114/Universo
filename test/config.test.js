@@ -81,3 +81,26 @@ test("server.js boots fine in production without UNIVERSO_APP_URL while email st
   });
   assert.equal(r.status, 0, r.stderr);
 });
+
+test("admin session length: 1 day by default, ADMIN_SESSION_DAYS lifts it, capped at 30", () => {
+  const days = (v) => {
+    const r = spawnSync(
+      process.execPath,
+      [
+        "-e",
+        "process.stdout.write(String(require('./lib/config').ADMIN_TOKEN_TTL_DAYS))",
+      ],
+      {
+        cwd: root,
+        env: { ...process.env, ADMIN_SESSION_DAYS: v },
+        encoding: "utf8",
+      },
+    );
+    return Number(r.stdout);
+  };
+  assert.equal(days(""), 1);
+  assert.equal(days("nonsense"), 1);
+  assert.equal(days("0"), 1);
+  assert.equal(days("14"), 14);
+  assert.equal(days("365"), 30);
+});
