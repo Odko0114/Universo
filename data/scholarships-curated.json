@@ -797,9 +797,11 @@
     "verification": {
       "sources": [
         "https://www.chevening.org/scholarships/",
-        "https://www.chevening.org/scholarships/who-can-apply/"
+        "https://www.chevening.org/scholarships/who-can-apply/",
+    "https://www.chevening.org/resource-hub/guidance/eligibility/",
+    "https://www.chevening.org/scholarships/application-timeline/"
       ],
-      "date": "2026-09-01",
+      "date": "2026-12-15",
       "status": "verified"
     },
     "degree_levels": ["Master's (one-year taught)"],
@@ -812,16 +814,16 @@
     "duration": "One year (a taught master's).",
     "eligibility": {
       "countries_note": "For citizens of a Chevening-eligible country or territory (over 160 — but not every country). Check the official eligibility list for yours.",
-      "academic": "An undergraduate degree good enough to enter a UK master's.",
+      "academic": "An undergraduate degree that qualifies you for a UK master's, finished at least two years before Chevening's application deadline.",
       "age": "No age limit.",
-      "language": "Meet UK universities' English requirements (by the later English deadline).",
-      "notes": "You must commit to returning to your home country for at least two years after the scholarship ends."
+      "language": "Not part of Chevening's own eligibility list. You need an unconditional offer from a UK university, and each university sets its own entry requirements.",
+      "notes": "You must commit to returning to your home country for at least two years after the scholarship ends. If you apply from an ODA-eligible country, you must also live in an ODA-eligible country. Not open to British citizens, people living in the UK, or anyone who already studied in the UK on a UK government scholarship."
     },
     "requirements": [
       "An undergraduate degree",
-      "At least 2 years (2,800 hours) of work experience",
+      "At least 2 years (2,800 hours) of work experience, gained after your undergraduate degree",
       "Three eligible UK one-year master's course choices",
-      "English language requirement (met by a later deadline)",
+      "An unconditional offer from at least one of your three courses by the offer deadline (8 July 2027 for the 2027-28 round)",
       "References and essays via the Chevening application"
     ],
     "application": {
@@ -830,11 +832,11 @@
         "Check your country is Chevening-eligible and you meet the work-experience rule.",
         "Apply on the Chevening online system and choose three eligible courses.",
         "If shortlisted, interview at the local British embassy/high commission.",
-        "Secure an unconditional university offer by the set deadline."
+        "Secure an unconditional offer from at least one of your three courses by the offer deadline (8 July 2027 in the 2027-28 round)."
       ],
       "portal": "https://www.chevening.org/scholarships/",
       "deadline": "",
-      "deadline_note": "Applications usually open in August and close in early November each year. Check chevening.org for the current cycle.",
+      "deadline_note": "The 2027-28 round opened in August 2026 and closed in October 2026 (each country's deadline is on its Chevening page). Shortlists mid-February 2027, interviews March–April, results from mid-June, unconditional offer by 8 July 2027. The next round has not been announced yet; it opened in August this year.",
       "cycle": "annual"
     },
     "important": [
@@ -1773,5 +1775,83 @@
     "competition": "Competitive. No official acceptance rate is published.",
     "university_ids": ["tw-ntu", "tw-nthu", "tw-ncku", "tw-nycu", "tw-ntnu", "tw-nccu"],
     "universities_note": "Major Taiwanese universities. The scholarship can be used at accredited Taiwanese universities — you apply to the university for admission separately."
+  },
+  {
+    "id": "romanian-government-scholarships",
+    "key": "romanian-government-scholarships",
+    "name": "Romanian Government Scholarships (MFA)",
+    "provider": "Romanian Ministry of Foreign Affairs and Ministry of Education and Research",
+    "country": "Romania",
+    "type": "government",
+    "scope": "curated",
+    "tagline": "Romania's yearly state scholarship for citizens of non-EU countries: free tuition, a monthly allowance and a Romanian-language preparatory year. Bachelor's and master's are taught in Romanian.",
+    "verification": {
+      "sources": [
+        "https://www.mae.ro/en/node/10251",
+        "https://www.mae.ro/sites/default/files/file/2026_files/programme_information_-_2026-2027.docx"
+      ],
+      "date": "2026-12-15",
+      "status": "verified"
+    },
+    "degree_levels": [
+      "Bachelor's",
+      "Master's",
+      "Doctoral (PhD)"
+    ],
+    "fields": "Any field at an accredited Romanian university, except medicine, dental medicine and pharmacy.",
+    "funding": {
+      "tuition": {
+        "level": "full",
+        "text": "Tuition is paid for the Romanian-language preparatory year and for your degree (no longer than the normal length of the study cycle). Application, language-test and admission fees are waived."
+      },
+      "stipend": {
+        "level": "partial",
+        "text": "A monthly scholarship during the preparatory year and the degree. The official programme information does not state the amount."
+      },
+      "accommodation": {
+        "level": "partial",
+        "text": "Student dormitory costs are paid within the education ministry's subsidy, as far as places are available. Ask your host university about housing."
+      }
+    },
+    "duration": "The preparatory year (if you don't already speak Romanian) plus the normal length of your degree: bachelor's 3–6 years, master's 1–2 years, PhD 4 years. You keep it only while you pass your years.",
+    "eligibility": {
+      "countries_note": "Citizens of all non-EU countries. Not for people of Romanian origin or from Romanian communities near Romania (they have other schemes), people with protection status in Romania, diplomats' families or international-organisation staff in Romania, or anyone who already has a Romanian state scholarship for the same level.",
+      "academic": "An average of at least 7 on the Romanian scale (or \"Good\") for the last school or degree you finished. PhD applicants need a supervisor's written agreement and must pass the admission interview.",
+      "age": "No age limit is stated.",
+      "language": "Bachelor's and master's are taught only in Romanian. If you don't speak Romanian you first do a one-year preparatory course, paid by the scholarship. A PhD can be in English or another language set by the doctoral school.",
+      "notes": "The Ministry of Education may place you at a different university in the same field if your first choice is not possible. Changing field later is not allowed. You pay your own visa costs; travel is not mentioned in the official programme information."
+    },
+    "requirements": [
+      "Diplomas (school leaving certificate, plus bachelor's/master's if you have them) with authorised translation into English, French, Spanish or Romanian",
+      "Transcripts with authorised translation",
+      "Birth certificate with authorised translation",
+      "First three pages of your passport",
+      "CV in English, French or Romanian",
+      "PhD only: letter of intent with your publications and research plan, plus your supervisor's agreement",
+      "All study documents apostilled or authenticated by your home country's authorities"
+    ],
+    "application": {
+      "route": "Apply online only, on the Study in Romania platform (studyinromania.gov.ro → \"Apply for MFA scholarships\"). Applications sent to embassies, ministries or by email are not considered.",
+      "steps": [
+        "Create an account on scholarships.studyinromania.gov.ro (in English or French).",
+        "Upload your translated, apostilled documents as separate PDFs and sign the data-protection declaration.",
+        "Results come by email (around mid-July in the last round).",
+        "If selected, accept on the platform, get your letter of acceptance, apply for a long-stay visa and contact your university."
+      ],
+      "portal": "https://scholarships.studyinromania.gov.ro",
+      "deadline": "",
+      "deadline_note": "The 2026-27 round ran from 16 February to 31 March 2026, with results around 15 July 2026. The 2027-28 round has not been announced yet (checked 15 December 2026).",
+      "cycle": "annual"
+    },
+    "important": [
+      "Bachelor's and master's are in Romanian, not English: plan for a year of Romanian first.",
+      "Not for medicine, dental medicine or pharmacy.",
+      "Apply only through the Study in Romania platform.",
+      "The monthly amount is not published on the official programme page.",
+      "Last round's window was mid-February to end of March."
+    ],
+    "competition": "The official programme page does not publish how many scholarships are given.",
+    "university_ids": [],
+    "universities_note": "Any accredited higher education institution in Romania."
   }
 ]
