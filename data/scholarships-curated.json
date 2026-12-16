@@ -1235,14 +1235,14 @@
         "https://studyinnorway.no/tuition-fees-students",
         "https://studyinnorway.no/scholarships-degree-students"
       ],
-      "date": "2026-09-01",
+      "date": "2026-12-16",
       "status": "verified"
     },
     "degree_levels": ["Bachelor's", "Master's", "Doctoral (PhD)"],
     "fields": "Varies.",
     "funding": {
-      "tuition": { "level": "none", "text": "Since autumn 2023, non-EU/EEA (and non-Swiss) students pay tuition fees, which vary by institution and programme. EU/EEA and Swiss students study free at public universities." },
-      "stipend": { "level": "none", "text": "No general government stipend — funding is limited to a few external foundations and schemes." }
+      "tuition": { "level": "none", "text": "Since autumn 2023, non-EU/EEA (and non-Swiss) students pay tuition fees, which vary by institution and programme. EU/EEA and Swiss students study free at public universities, and so do doctoral candidates and students on an Erasmus Mundus joint degree." },
+      "stipend": { "level": "none", "text": "The Norwegian government offers no individual scholarships to degree students. The official site lists two other schemes: Erasmus Mundus Joint Masters (Norwegian institutions take part in 16) and Erasmus+ Master Degree Loans (only for master's students from Spain, Italy's Emilia-Romagna region, Croatia or Romania)." }
     },
     "duration": "Not applicable — there is no single scheme.",
     "eligibility": {
@@ -1250,34 +1250,34 @@
       "academic": "Not applicable.",
       "age": "Not applicable.",
       "language": "As required by the programme.",
-      "notes": "A few external foundations/schemes exist, and PhD positions in Norway are usually salaried jobs — a realistic funding route."
+      "notes": "For students from outside Europe, the scholarship route the official site lists is an Erasmus Mundus Joint Master with a Norwegian partner (16 of them). Doctoral candidates pay no tuition at public institutions."
     },
     "requirements": [
       "Admission to a Norwegian programme",
       "Your own funding plan — there is no general scholarship to apply for"
     ],
     "application": {
-      "route": "There is no single scholarship to apply for — check individual universities and external foundations. PhD positions are usually salaried jobs.",
+      "route": "There is no Norwegian scholarship to apply for. Check your programme's fee, ask the university about its own options, and look at the Erasmus Mundus Joint Masters with Norwegian partners.",
       "steps": [
         "Check the tuition fees for your chosen Norwegian programme.",
-        "Look at the university's own funding options and external foundations.",
-        "For PhD level, apply for salaried PhD positions."
+        "Ask the university about its own funding options.",
+        "For a funded master's, apply to an Erasmus Mundus Joint Master that includes a Norwegian institution (via the Erasmus Mundus Catalogue)."
       ],
       "portal": "https://studyinnorway.no/scholarships-degree-students",
       "deadline": "",
-      "deadline_note": "Not applicable — there is no central scholarship. Check universities and foundations for any options.",
+      "deadline_note": "Not applicable — there is no central scholarship. Erasmus Mundus programmes set their own deadlines.",
       "cycle": "annual"
     },
     "important": [
       "Norway has NO general government scholarship for international students.",
       "Since autumn 2023, non-EU/EEA students pay tuition fees.",
-      "PhD positions are usually paid jobs — often the best funding route.",
-      "Check individual universities and external foundations for any support."
+      "Doctoral candidates and Erasmus Mundus joint-degree students don't pay tuition at public institutions.",
+      "Erasmus+ Master Degree Loans are only for students from Spain, Italy (Emilia-Romagna), Croatia or Romania."
     ],
     "competition": "Not applicable — there is no central scholarship.",
     "country_pathway": "Norway",
     "university_ids": [],
-    "universities_note": "Explore Norwegian universities and check each one's fees and any funding; PhD positions are usually salaried."
+    "universities_note": "Explore Norwegian universities and check each one's fees and any funding."
   },
   {
     "id": "maec-aecid-scholarships",
@@ -1351,8 +1351,9 @@
     "scope": "curated",
     "tagline": "A Central-European university EXCHANGE programme — a semester or short study/research stay, NOT a full-degree scholarship.",
     "verification": {
-      "sources": ["https://www.ceepus.info/content/about", "https://www.ceepus.info/content/apply"],
-      "date": "2026-09-01",
+      "sources": ["https://www.ceepus.info/content/about", "https://www.ceepus.info/content/apply",
+        "https://www.ceepus.info/content/how"],
+      "date": "2026-12-16",
       "status": "verified"
     },
     "degree_levels": ["Exchange mobility (semester / short stay)"],
@@ -1363,7 +1364,7 @@
     "duration": "Short mobility — typically a semester or a short study/research stay. It does NOT fund a full degree.",
     "eligibility": {
       "countries_note": "For students and teachers at institutions in the 15 CEEPUS member countries (Central and South-Eastern Europe). You join through a CEEPUS network, or as a 'freemover' where accepted. It is NOT a full-degree scholarship.",
-      "academic": "Enrolled at a home institution in a CEEPUS country.",
+      "academic": "Enrolled at a university in a CEEPUS country, with two semesters of regular study completed. Citizens of a CEEPUS member state are eligible; other nationals enrolled there may qualify with an \"equal status\" document (some countries limit this to EU/EEA citizens).",
       "age": "Not applicable.",
       "language": "As required by the host institution.",
       "notes": "This funds an exchange stay, not a full degree — apply via the CEEPUS system."
@@ -1382,7 +1383,7 @@
       ],
       "portal": "https://www.ceepus.info",
       "deadline": "",
-      "deadline_note": "Deadlines are set per network/round (network mobilities around June; freemover around November). Check ceepus.info.",
+      "deadline_note": "Network mobility: 1 June (for the winter term) and 1 November (for the summer term). Freemover: 1 July and 1 November, where the host country accepts freemovers (ceepus.info, checked 16 December 2026).",
       "cycle": "annual"
     },
     "important": [
