@@ -15,9 +15,11 @@
         "https://stipendiumhungaricum.hu/apply/",
         "https://stipendiumhungaricum.hu/partners/",
         "https://stipendiumhungaricum.hu/news/",
-        "https://apply.stipendiumhungaricum.hu/"
+        "https://apply.stipendiumhungaricum.hu/",
+        "https://stipendiumhungaricum.hu/news/apply-for-the-2027-2028-stipendium-hungaricum-scholarship-programme/",
+        "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf"
       ],
-      "date": "2026-12-08",
+      "date": "2026-12-17",
       "status": "verified"
     },
     "degree_levels": ["Bachelor's", "Master's", "One-tier master's", "Doctoral (PhD)", "Non-degree"],
@@ -31,7 +33,7 @@
     },
     "duration": "Funded for the full standard length of your programme, subject to meeting academic progression requirements each year.",
     "eligibility": {
-      "countries_note": "Open to citizens of the 100+ sending partners that have an education agreement with Hungary — NOT to every nationality. Your country must currently be a sending partner, and you must be nominated by it. The official list (checked 8 December 2026) includes, for example, India, Pakistan, Bangladesh, Nigeria, Egypt, Iran, Türkiye, Morocco, Algeria, Tunisia, Indonesia, Vietnam, Ghana and Kenya — but not Nepal.",
+      "countries_note": "Open to citizens of the 100+ sending partners that have an education agreement with Hungary — NOT to every nationality. Your country must currently be a sending partner, and you must be nominated by it. The 2027/28 call (checked 17 December 2026) lists, for full degree programmes, for example India, Pakistan, Bangladesh, Nigeria, Egypt, Iran, Türkiye, Morocco, Algeria, Tunisia, Indonesia, Vietnam and Kenya — but not Nepal or Ghana.",
       "academic": "You must have completed the level of education required for your target programme, with a strong academic record.",
       "age": "No general age limit is stated (individual programmes may set their own).",
       "language": "Proof of language ability (usually English, sometimes Hungarian) as required by your specific programme — check each programme's requirement.",
@@ -56,8 +58,15 @@
         "Final scholarship and admission decision."
       ],
       "portal": "https://apply.stipendiumhungaricum.hu",
-      "deadline": "",
-      "deadline_note": "The 2027/28 call is not open yet: on 26 November 2026 the official site said applications will open soon (checked 8 December 2026). Last cycle's online deadline was 15 January 2026, 14:00 CET; the new date has not been announced. Your sending partner's deadline may be earlier — confirm it with them.",
+      "deadline": "2027-01-15",
+      "deadline_note": "The 2027/28 call opened on 14 December 2026. Submit the online application by 15 January 2027, 2 p.m. Central European Time (checked 17 December 2026). Your sending partner may set an earlier deadline — confirm it with them. Sending partners nominate by the end of February; results are expected between mid-June and mid-July 2027, for studies starting in September 2027.",
+      "key_dates": [
+        {
+          "opens": "2026-12-14",
+          "closes": "2027-01-15",
+          "what": "2027/28 online application, by 2 p.m. CET. Your sending partner may close earlier."
+        }
+      ],
       "cycle": "annual"
     },
     "important": [
@@ -65,7 +74,7 @@
       "Only programmes marked 'available' for your country in the Study Finder can be chosen.",
       "The stipend is modest relative to living costs in Budapest; the housing contribution may not cover full rent.",
       "You still need to meet each university's own admission requirements.",
-      "It runs on an annual cycle. Last cycle's online deadline was mid-January — prepare documents now and watch for the 2027/28 date.",
+      "The 2027/28 online deadline is 15 January 2027, 2 p.m. CET, and your sending partner may close earlier.",
       "Travel costs are not covered."
     ],
     "competition": "Highly competitive — nominations per country are limited. No official acceptance rate is published.",
