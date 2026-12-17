@@ -340,3 +340,40 @@ test("scholarships by nationality: a restricted scheme never shows as open to so
   assert.ok(kn.includes("invest-your-talent-in-italy"));
   assert.equal((await get("/scholarships-for/atlantis")).status, 404);
 });
+
+test("profile snippet leads with checked fee + deadline, never estimates", () => {
+  const base = { country: "Germany", city: "Bielefeld", fields_offered: [] };
+  const pages = createSeoPages({ universities: [], scholarships: [] });
+  const free = pages.profile(
+    {
+      ...base,
+      id: "free",
+      name: "Free Uni",
+      short_description: "A public university, established 1969.",
+      tuition_range: { min: 0, max: 0, period: "year" },
+      tuition_source: "curated_research",
+      application_deadline: "Master, summer 2027: 1 Dec 2026 – 15 Jan 2027",
+    },
+    "",
+  );
+  assert.match(
+    free.title,
+    /^Free Uni: no tuition fee & 2027 deadlines \(Germany\)/,
+  );
+  assert.match(
+    free.description,
+    /^No tuition fee for international students\. Deadline: Master, summer 2027/,
+  );
+  const est = pages.profile(
+    {
+      ...base,
+      id: "est",
+      name: "Est Uni",
+      short_description: "A public university.",
+      tuition_range: { min: 0, max: 0, period: "year", estimated: true },
+      tuition_source: "country_estimate",
+    },
+    "",
+  );
+  assert.ok(!/tuition/i.test(est.title + est.description), est.title);
+});

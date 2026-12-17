@@ -260,3 +260,23 @@ test("parity: neither template invents a tuition figure it hasn't researched", (
     "client must still gate tuition on tuition_source",
   );
 });
+
+test("register notice names the facts that were checked instead of denying them", () => {
+  const html = ssr.profileView({
+    name: "B",
+    source: "eter",
+    tuition_source: "curated_research",
+    tuition_range: { min: 0, max: 0, period: "year" },
+    application_deadline: "15 Jan 2027",
+    sources: {
+      tuition: "https://x.example/fees",
+      deadline: "https://x.example/apply",
+    },
+  });
+  assert.ok(!/have not verified tuition/.test(html));
+  assert.match(
+    html,
+    /tuition and application deadline shown above were checked/,
+  );
+  assert.match(html, /not verified its programs and entry requirements/);
+});
