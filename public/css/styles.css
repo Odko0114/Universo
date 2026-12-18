@@ -225,6 +225,11 @@
   border-color: var(--warning-fg);
   color: var(--warning-fg);
 }
+/* ETER register note on profiles: its light cream background made the
+   light dark-mode text unreadable. Use the dark warning tint instead. */
+:root[data-theme="dark"] .unverified-note {
+  background: var(--warning-bg);
+}
 /* Decorative blob (for-universities hero) → warm, not blue. */
 :root[data-theme="dark"] .lp-blob--3 {
   background: #5a534a;
