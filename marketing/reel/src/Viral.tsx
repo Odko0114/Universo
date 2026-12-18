@@ -20,13 +20,30 @@ export type ViralSpec = {
   peak: number; // frame where the clip freezes (the hook's climax)
   caps: [number, number, string][]; // [from, to, text] over the clip
   // the match cut: things in motion at the peak keep moving in our world
-  bridge: { kind: 'blocks'; color: string; count: number };
+  bridge: { kind: 'blocks'; color: string; count: number } | { kind: 'whiteout' }; // whiteout: clip flashes white, phone zooms out of the white
+  capY?: number;
   screen: { img: string; srcW: number; scrollTo: number; hl: [number, number, number, number] };
   screenCaps: [number, number, string][]; // relative to screen start
   total: number;
 };
 
 export const VIRALS: ViralSpec[] = [
+  {
+    id: 'Viral-Tacoma',
+    // Tacoma Narrows Bridge, 7 Nov 1940 — public domain (Wikimedia Commons, File:Tacoma Narrows Bridge destruction.ogv)
+    clip: 'viral/tacoma_hook.mp4',
+    peak: 204,
+    capY: 330,
+    caps: [
+      [0, 96, 'my plan when I only apply to ONE university'],
+      [96, 132, 'waiting for their reply…'],
+      [132, 204, 'their reply:'],
+    ],
+    bridge: { kind: 'whiteout' },
+    screen: { img: 'sv/disc_it.png', srcW: 1170, scrollTo: 4300, hl: [95, 4552, 760, 150] },
+    screenCaps: [[14, 120, 'plan B, C, D… 27 that actually fit me']],
+    total: 384,
+  },
   {
     id: 'Viral-Jenga',
     clip: 'viral/jenga_hook.mp4',
@@ -108,16 +125,18 @@ const Bridge: React.FC<{ color: string; count: number }> = ({ color, count }) =>
   );
 };
 
-const Screen: React.FC<{ s: ViralSpec['screen'] }> = ({ s }) => {
+const Screen: React.FC<{ s: ViralSpec['screen']; zoomOut?: boolean }> = ({ s, zoomOut }) => {
   const f = useCurrentFrame();
   const k = PW / s.srcW;
-  const fade = ramp(f, 0, 8, EASE.out);
+  const fade = zoomOut ? 1 : ramp(f, 0, 8, EASE.out);
+  const z = zoomOut ? ramp(f, 0, 18, EASE.out) : 1;
+  const zs = mix(1.75, 1, z);
   const scroll = mix(0, s.scrollTo, ramp(f, 10, 40, EASE.smooth));
   const hl = ramp(f, 52, 8, EASE.out);
   const [hx, hy, hw, hh] = s.hl;
   return (
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 120% 80% at 50% 30%, #17305a 0%, ${NAVY} 55%, #050d1c 100%)` }}>
-      <div style={{ position: 'absolute', left: PX, top: PY, width: PW, height: PH }}>
+      <div style={{ position: 'absolute', left: PX, top: PY, width: PW, height: PH, transform: `scale(${zs})`, transformOrigin: '50% 47%' }}>
         <div style={{ position: 'absolute', inset: -18, borderRadius: 80, background: 'linear-gradient(160deg,#2a3550,#0d1424 60%,#1d2638)', boxShadow: '0 60px 120px -30px rgba(0,0,0,0.8)' }} />
         <div style={{ position: 'absolute', inset: 0, borderRadius: 62, overflow: 'hidden', background: '#f5f7fb' }}>
           <Img src={staticFile(s.img)} style={{ position: 'absolute', left: 0, top: 0, width: PW, opacity: fade, transform: `translateY(${(-scroll * k).toFixed(1)}px)` }} />
@@ -147,7 +166,8 @@ export const viralTotal = (v: ViralSpec) => v.total;
 
 export const Viral: React.FC<{ v: ViralSpec }> = ({ v }) => {
   const f = useCurrentFrame();
-  const sStart = v.peak + BRIDGE;
+  const white = v.bridge.kind === 'whiteout';
+  const sStart = white ? v.peak : v.peak + BRIDGE;
   const eStart = sStart + SCREEN;
   // freeze: punch-in on the peak frame for a beat before the bridge
   const punch = ramp(f, v.peak, 10, EASE.out);
@@ -157,6 +177,9 @@ export const Viral: React.FC<{ v: ViralSpec }> = ({ v }) => {
       <Sequence from={0} durationInFrames={v.peak}>
         <OffthreadVideo src={staticFile(v.clip)} muted />
       </Sequence>
+      {white ? (
+        <AbsoluteFill style={{ background: '#fff', opacity: f < v.peak ? ramp(f, v.peak - 10, 10, EASE.smooth) : 0 }} />
+      ) : (<>
       <Sequence from={v.peak} durationInFrames={BRIDGE + 4}>
         <AbsoluteFill style={{ transform: `scale(${mix(1, 1.18, punch)})`, filter: `saturate(${mix(1, 0.3, punch)})` }}>
           <Freeze frame={v.peak - 1}>
@@ -164,17 +187,20 @@ export const Viral: React.FC<{ v: ViralSpec }> = ({ v }) => {
           </Freeze>
         </AbsoluteFill>
       </Sequence>
-      <Sequence from={v.peak + 6} durationInFrames={BRIDGE + 4}>
-        <Bridge color={v.bridge.color} count={v.bridge.count} />
-      </Sequence>
+      {v.bridge.kind === 'blocks' && (
+        <Sequence from={v.peak + 6} durationInFrames={BRIDGE + 4}>
+          <Bridge color={v.bridge.color} count={v.bridge.count} />
+        </Sequence>
+      )}
+      </>)}
       <Sequence from={sStart} durationInFrames={SCREEN}>
-        <Screen s={v.screen} />
+        <Screen s={v.screen} zoomOut={white} />
         {v.screenCaps.map(([a, b, t], i) => <Cap key={i} text={t} from={a} to={b} y={130} />)}
       </Sequence>
       <Sequence from={eStart} durationInFrames={v.total - eStart}>
         <End />
       </Sequence>
-      {v.caps.map(([a, b, t], i) => <Cap key={i} text={t} from={a} to={b} />)}
+      {v.caps.map(([a, b, t], i) => <Cap key={i} text={t} from={a} to={b} y={v.capY} />)}
       <AbsoluteFill style={{ pointerEvents: 'none' }}><Grain opacity={0.035} /></AbsoluteFill>
     </AbsoluteFill>
   );
