@@ -118,3 +118,5 @@ Animations/microinteractions beyond consistency pass, retention gamification (st
 2026-12-14 | FIX | Admin password reset without a shell (the Render Shell wasn't usable): ADMIN_RESET_EMAIL + ADMIN_RESET_PASSWORD env vars upsert that admin at boot (logs a warning to remove them). Verified locally: reset → login 200. 445 tests green.
 
 2026-12-14 | OFF-ROADMAP (growth run) | Branch growth/week-2026-12-21: admin sign-in lasted 1 day, so every weekly run found it expired and read no visitor numbers (3 Mondays in a row). ADMIN_SESSION_DAYS env var (1–30, default still 1) lets Odko stay signed in longer on his own laptop; nothing changes until he sets it in Render. 446 tests + typecheck green.
+
+2026-12-18 | FIX (approved by Odko) | ETER register note on profile pages was unreadable in dark mode (light cream background + light text). Dark mode now uses the --warning-bg tint; light mode unchanged. Also: repo renamed Universo-MVP-1 -> Universo, new portfolio README (old one at docs/TECHNICAL.md). 446 tests green.
