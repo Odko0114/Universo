@@ -287,6 +287,13 @@
         opacity: 0.55;
         cursor: default;
       }
+      .aud-visitors { margin: 14px 0 4px; }
+      .aud-visitors summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+      .aud-visitors .vt { display: grid; gap: 2px; font-size: 13px; max-height: 420px; overflow: auto; }
+      .aud-visitors .vh, .aud-visitors .vr { display: grid; grid-template-columns: 1.6fr .7fr .8fr .8fr .7fr; gap: 8px; padding: 6px 8px; border-radius: 8px; }
+      .aud-visitors .vh { font-weight: 700; opacity: .7; }
+      .aud-visitors .vr { background: color-mix(in srgb, currentColor 5%, transparent); }
+      .aud-visitors .vr.off { opacity: .5; }
       .btn.quiet {
         background: transparent;
         border: 1px solid var(--line);
@@ -2960,7 +2967,17 @@
                   ? "<small class=\"cmp\">before: " + dur(P.time.avgSec) + "</small>"
                   : "") +
                 "</div>";
+              const R = a.real;
+              const realTile = tile(
+                R ? R.total : null,
+                "real people",
+                R
+                  ? split(R) + " · " + nfmt(R.unsure) + " unsure (moved, then left)"
+                  : "not recorded for this period",
+                P.real && P.real.total,
+              );
               $("#aud-tiles").innerHTML =
+                realTile +
                 timeTile +
                 tile(
                   a.accounts.total,
@@ -3006,6 +3023,34 @@
                   ? ""
                   : "The site was not yet recording whether a person was there, so there is no visitor number here.";
               $("#aud-since").hidden = !$("#aud-since").textContent;
+              let vl = document.getElementById("aud-visitors");
+              if (!vl) {
+                vl = document.createElement("details");
+                vl.id = "aud-visitors";
+                vl.className = "aud-visitors";
+                $("#aud-tiles").after(vl);
+              }
+              const VL = a.visitorList || [];
+              const hm = (iso) =>
+                new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Helsinki" });
+              vl.innerHTML =
+                "<summary>Every visitor, one by one (" +
+                nfmt(VL.length) +
+                ")</summary>" +
+                (R ? '<p class="note">Real = ' + esc(a.realRule) + ". Anonymous browser ids, nothing personal.</p>" : "") +
+                (VL.length
+                  ? '<div class="vt"><div class="vh"><span>When</span><span>Pages</span><span>Time</span><span>Searches</span><span></span></div>' +
+                    VL.map(
+                      (v) =>
+                        '<div class="vr' + (v.real ? "" : " off") + '"><span>' +
+                        esc(hm(v.first)) +
+                        "</span><span>" + nfmt(v.pages) +
+                        "</span><span>" + dur(v.sec) +
+                        "</span><span>" + nfmt(v.searches) +
+                        "</span><span>" + (v.real ? "<b>real</b>" : "unsure") + "</span></div>",
+                    ).join("") +
+                    "</div>"
+                  : '<div class="none">Nobody in this period</div>');
               const list = (t, b) =>
                 "<div><h3>" +
                 t +
@@ -3049,8 +3094,8 @@
                     "</span><b>" +
                     nfmt(d.newAccounts) +
                     "</b>joined<b>" +
-                    (d.visitors === null ? "—" : nfmt(d.visitors)) +
-                    "</b>visitors</button>",
+                    (d.real === null || d.real === undefined ? "—" : nfmt(d.real)) +
+                    "</b>real people</button>",
                 )
                 .join("");
               const ppl = a.people || [];

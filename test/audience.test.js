@@ -307,3 +307,20 @@ test("time spent: summed per person, an account's browsers are one person", () =
   const none = computeAudience({ students, events, now: NOW, range: "today" });
   assert.equal(none.time, null, "no number before it was measured");
 });
+
+test("real people: a visitor counts as real only after real use, not just a mouse move", () => {
+  const { computeAudience } = require("../lib/audience");
+  const now = Date.parse("2026-12-18T20:00:00Z");
+  const ev = [];
+  const add = (anon, type, min, extra = {}) =>
+    ev.push({ type, anon, ts: new Date(now - min * 60000).toISOString(), ...extra });
+  add("a1", "pageview", 30); add("a1", "human", 30); add("a1", "engaged", 29, { s: 40 });
+  add("b1", "pageview", 20); add("b1", "human", 20); // moved once and left
+  add("c1", "pageview", 10); add("c1", "human", 10); add("c1", "search", 9);
+  add("d1", "pageview", 5); // never acted
+  const r = computeAudience({ students: [], events: ev, now, range: "today", withPeople: true });
+  assert.equal(r.visitors.total, 3);
+  assert.deepEqual(r.real, { new: 2, returning: 0, total: 2, unsure: 1 });
+  assert.equal(r.visitorList.filter((v) => v.real).length, 2);
+  assert.ok(r.visitorList.every((v) => v.id.length <= 6));
+});
