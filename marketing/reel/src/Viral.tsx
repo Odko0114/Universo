@@ -1,5 +1,5 @@
 // Universo "VIRAL CLIP" template (Wants & Needs style) — 2026-12-18.
-// 1) A real, licensed clip plays like an ordinary viral video (no branding), caption at frame 0.
+// 1) A famous free-to-use clip plays EXACTLY as the original: no added captions, no branding (Odko 2026-12-18).
 // 2) At its peak moment the frame freezes; the clip's own motion carries into our animation
 //    (match cut), which lands in a phone showing the real site.
 // 3) Short end: universo-edu.com + "Same Start. Equal Chance."
@@ -34,14 +34,10 @@ export const VIRALS: ViralSpec[] = [
     clip: 'viral/tacoma_hook.mp4',
     peak: 204,
     capY: 330,
-    caps: [
-      [0, 96, 'my plan when I only apply to ONE university'],
-      [96, 132, 'waiting for their reply…'],
-      [132, 204, 'their reply:'],
-    ],
+    caps: [], // RULE: hook = the original clip untouched (its own text only). Universo text only after the transition.
     bridge: { kind: 'whiteout' },
     screen: { img: 'sv/disc_it.png', srcW: 1170, scrollTo: 4300, hl: [95, 4552, 760, 150] },
-    screenCaps: [[14, 120, 'plan B, C, D… 27 that actually fit me']],
+    screenCaps: [[8, 120, 'one plan can collapse. here are 27 more']],
     total: 384,
   },
   {
