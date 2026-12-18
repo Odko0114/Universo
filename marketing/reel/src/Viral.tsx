@@ -20,7 +20,8 @@ export type ViralSpec = {
   peak: number; // frame where the clip freezes (the hook's climax)
   caps: [number, number, string][]; // [from, to, text] over the clip
   // the match cut: things in motion at the peak keep moving in our world
-  bridge: { kind: 'blocks'; color: string; count: number } | { kind: 'whiteout' }; // whiteout: clip flashes white, phone zooms out of the white
+  bridge: { kind: 'blocks'; color: string; count: number } | { kind: 'whiteout' } | { kind: 'phone'; reveal: number; swipe: number };
+  // phone: ONE continuous shot — clip plays full-screen on a phone screen, camera pulls back at `reveal`, feed swipes to Universo at `swipe` // whiteout: clip flashes white, phone zooms out of the white
   capY?: number;
   screen: { img: string; srcW: number; scrollTo: number; hl: [number, number, number, number] };
   screenCaps: [number, number, string][]; // relative to screen start
@@ -32,13 +33,12 @@ export const VIRALS: ViralSpec[] = [
     id: 'Viral-Tacoma',
     // Tacoma Narrows Bridge, 7 Nov 1940 — public domain (Wikimedia Commons, File:Tacoma Narrows Bridge destruction.ogv)
     clip: 'viral/tacoma_hook.mp4',
-    peak: 204,
-    capY: 330,
+    peak: 0,
     caps: [], // RULE: hook = the original clip untouched (its own text only). Universo text only after the transition.
-    bridge: { kind: 'whiteout' },
+    bridge: { kind: 'phone', reveal: 168, swipe: 214 },
     screen: { img: 'sv/disc_it.png', srcW: 1170, scrollTo: 4300, hl: [95, 4552, 760, 150] },
-    screenCaps: [[8, 120, 'one plan can collapse. here are 27 more']],
-    total: 384,
+    screenCaps: [[18, 130, 'one plan can collapse. here are 27 more']],
+    total: 420,
   },
   {
     id: 'Viral-Jenga',
@@ -158,10 +158,57 @@ const End: React.FC = () => {
   );
 };
 
+const PCY = 960; // phone centre when revealed
+const PhoneReveal: React.FC<{ v: ViralSpec; reveal: number; swipe: number }> = ({ v, reveal, swipe }) => {
+  const f = useCurrentFrame();
+  const s = v.screen;
+  const k = PW / s.srcW;
+  const COVER = Math.max(1080 / PW, 1920 / PH) * 1.01;
+  const r = ramp(f, reveal, 26, EASE.smooth);
+  const sc = mix(COVER, 0.94, r);
+  const sw = ramp(f, swipe, 14, EASE.swift); // feed swipe
+  const local = f - swipe - 14;
+  const scroll = local > 0 ? mix(0, s.scrollTo, ramp(local, 8, 40, EASE.smooth)) : 0;
+  const hl = local > 0 ? ramp(local, 52, 8, EASE.out) : 0;
+  const [hx, hy, hw, hh] = s.hl;
+  const bgOn = ramp(f, reveal, 20, EASE.out);
+  return (
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse 120% 80% at 50% 30%, #17305a 0%, ${NAVY} 55%, #050d1c 100%)` }}>
+      <AbsoluteFill style={{ opacity: 1 - bgOn }}><div style={{ position: 'absolute', inset: 0, background: '#000' }} /></AbsoluteFill>
+      <div style={{ position: 'absolute', left: 540 - PW / 2, top: PCY - PH / 2, width: PW, height: PH, transform: `scale(${sc})` }}>
+        <div style={{ position: 'absolute', inset: -18, borderRadius: 80, background: 'linear-gradient(160deg,#2a3550,#0d1424 60%,#1d2638)', boxShadow: `0 60px 120px -30px rgba(0,0,0,${0.8 * r})` }} />
+        <div style={{ position: 'absolute', inset: 0, borderRadius: 62, overflow: 'hidden', background: '#000' }}>
+          <div style={{ position: 'absolute', inset: 0, transform: `translateY(${-PH * sw}px)` }}>
+            <OffthreadVideo src={staticFile(v.clip)} muted style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          </div>
+          <div style={{ position: 'absolute', left: 0, top: 0, width: PW, height: PH, background: '#f5f7fb', overflow: 'hidden', transform: `translateY(${PH * (1 - sw)}px)` }}>
+            <Img src={staticFile(s.img)} style={{ position: 'absolute', left: 0, top: 0, width: PW, transform: `translateY(${(-scroll * k).toFixed(1)}px)` }} />
+            <div style={{ position: 'absolute', left: hx * k, top: (hy - scroll) * k, width: hw * k, height: hh * k, borderRadius: 16, border: `6px solid ${GOLD}`, boxShadow: `0 0 0 9999px rgba(11,31,58,${0.35 * hl})`, opacity: hl }} />
+          </div>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const viralTotal = (v: ViralSpec) => v.total;
 
 export const Viral: React.FC<{ v: ViralSpec }> = ({ v }) => {
   const f = useCurrentFrame();
+  if (v.bridge.kind === 'phone') {
+    const end = v.bridge.swipe + 14 + 120;
+    return (
+      <AbsoluteFill style={{ background: '#000' }}>
+        <FontFaces />
+        <Sequence from={0} durationInFrames={end}><PhoneReveal v={v} reveal={v.bridge.reveal} swipe={v.bridge.swipe} /></Sequence>
+        <Sequence from={v.bridge.swipe + 14} durationInFrames={120}>
+          {v.screenCaps.map(([a, b, t], i) => <Cap key={i} text={t} from={a} to={b} y={70} />)}
+        </Sequence>
+        <Sequence from={end} durationInFrames={v.total - end}><End /></Sequence>
+        <AbsoluteFill style={{ pointerEvents: 'none' }}><Grain opacity={0.035} /></AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
   const white = v.bridge.kind === 'whiteout';
   const sStart = white ? v.peak : v.peak + BRIDGE;
   const eStart = sStart + SCREEN;
