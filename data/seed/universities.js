@@ -1020,13 +1020,19 @@ const universities = [
     fields_of_study: [F.ENG, F.CS, F.BIZ, F.SCI, F.MED],
     degree_levels: ["Bachelor", "Master", "PhD"],
     language_of_instruction: ["English", "Dutch"],
+    // Checked 2026-12-18 on ugent.be tuition pages for 2027-2028 (bachelor's + master's).
     tuition_range: {
-      min: 1000,
-      max: 6000,
+      min: 1230,
+      max: 12558,
       currency: EUR,
       period: "year",
-      note: "EU ~€1,000; non-EU ~€3,000–6,000.",
+      note: "New in 2027-28: non-EEA students starting a bachelor's or master's pay €12,557.70 for 60 credits (€317.70 + €204 per credit). EEA students, and non-EEA students from countries in the lowest two categories of the OECD/DAC list of developing countries (list may change in 2027) or with a VLIR-UOS scholarship, pay €1,229.70. Interuniversity and joint master's programmes can differ.",
     },
+    sources: {
+      tuition:
+        "https://www.ugent.be/student/en/administration/tuition/tuition-fee-master-programme-not-advanced-and-masters-programme-in-teaching.htm/tuitionmasterteacher20272028.htm",
+    },
+    last_verified_at: "2026-12-18",
     estimated_living_cost: {
       min: 850,
       max: 1250,
