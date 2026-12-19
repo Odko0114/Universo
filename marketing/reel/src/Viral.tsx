@@ -30,6 +30,18 @@ export type ViralSpec = {
 
 export const VIRALS: ViralSpec[] = [
   {
+    id: 'Viral-Keaton',
+    // Steamboat Bill, Jr. (1928), Buster Keaton — public domain (Wikimedia Commons,
+    // File:Steamboat Bill Jr. (1928) by Charles Riesner.webm, 58:57–59:07)
+    clip: 'viral/keaton_hook.mp4',
+    peak: 0,
+    caps: [], // hook untouched
+    bridge: { kind: 'phone', reveal: 178, swipe: 222 },
+    screen: { img: 'sv/disc_it.png', srcW: 1170, scrollTo: 4300, hl: [95, 4552, 760, 150] },
+    screenCaps: [[18, 130, "when your one plan falls apart, here are 27 more"]],
+    total: 420,
+  },
+  {
     id: 'Viral-Tacoma',
     // Tacoma Narrows Bridge, 7 Nov 1940 — public domain (Wikimedia Commons, File:Tacoma Narrows Bridge destruction.ogv)
     clip: 'viral/tacoma_hook.mp4',
