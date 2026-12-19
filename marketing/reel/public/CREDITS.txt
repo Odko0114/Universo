@@ -12,3 +12,4 @@ p8758275 A man playing Jenga — Pexels (free license), viral-clip reel 2026-12-
 Music (viral Jenga 2026-12-18): "Retro Quirky Fun Upbeat" — Pixabay (free licence), public/fit/music-retro-quirky.mp3
 Tacoma Narrows Bridge destruction (1940) — public domain, Wikimedia Commons File:Tacoma_Narrows_Bridge_destruction.ogv, viral reel 2026-12-18
 Steamboat Bill Jr. (1928) — public domain, Wikimedia Commons, viral reel 2026-12-19
+Music (viral Keaton 2026-12-19): "Retro Quirky Fun Upbeat" — Pixabay (free licence); impact sfx synthesised (tools/keaton_sfx.py)
